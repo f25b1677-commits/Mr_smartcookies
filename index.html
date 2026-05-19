@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaysian Livestock Growth & Calculus Analysis Tool</title>
+    
+    <!-- Tailwind CSS for modern responsive layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for smooth data visualization and animations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for highly intuitive bioscience icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX for crisp, beautiful mathematical rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <!-- Google Fonts: Inter and Fira Code for a high-tech bioscience feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Cool gray background */
+        }
+        .math-font {
+            font-family: 'Fira Code', monospace;
+        }
+        /* Custom scrollbar for references panel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Premium Navigation / Header -->
+    <header class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-emerald-500/20 p-2.5 rounded-xl border border-emerald-400/30">
+                    <i class="fa-solid fa-cow text-2xl text-emerald-300"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-tight">Kedah-Kelantan (KK) Cattle Growth Modeler</h1>
+                    <p class="text-xs text-emerald-200/80 font-medium tracking-wide">
+                        SFH: Animal Husbandry Technology | Bioscience Calculus Integration
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3 bg-teal-950/40 px-4 py-2 rounded-lg border border-teal-700/50">
+                <span class="inline-block w-2.5 h-2.5 bg-emerald-400 rounded-full animate-ping"></span>
+                <span class="text-sm font-semibold text-emerald-200">Interactive Simulation Active</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+        
+        <!-- Introduction Banner & Explanation -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 flex flex-col lg:flex-row gap-8 items-center">
+            <div class="lg:w-2/3 space-y-4">
+                <div class="inline-flex items-center space-x-2 bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Malaysian Livestock Bioscience Scenario</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">
+                    Why do we need Derivatives in Animal Husbandry?
+                </h2>
+                <p class="text-slate-600 leading-relaxed text-sm md:text-base">
+                    In animal production systems, monitoring gross weight $f(x)$ is important, but tracking the 
+                    <strong>instantaneous rate of gain $f'(x)$ (the derivative)</strong> is the real key to profitability. 
+                    Indigenous Malaysian <strong>Kedah-Kelantan (KK) Cattle</strong> exhibit unique, slower growth parameters 
+                    adapted to hot, humid climates. Knowing the exact point where growth rate peaks allows farm managers to 
+                    optimize high-cost feed distribution and pinpoint the absolute prime market marketing age before growth 
+                    efficiency plateaus.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <div class="flex space-x-3 items-start bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                        <i class="fa-solid fa-chart-line text-emerald-600 text-lg mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Growth Curve $f(x)$</h4>
+                            <p class="text-xs text-slate-500">Represents total cumulative body mass (kg) at month $x$.</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-3 items-start bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                        <i class="fa-solid fa-bolt text-amber-500 text-lg mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Growth Velocity $f'(x)$</h4>
+                            <p class="text-xs text-slate-500">The derivative, showing real-time weight gain rate (kg/month).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/3 bg-emerald-900 text-white rounded-2xl p-6 shadow-md border border-emerald-800 relative overflow-hidden self-stretch flex flex-col justify-between">
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-[10rem]">
+                    <i class="fa-solid fa-dna"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-emerald-200 text-xs uppercase tracking-widest mb-2">Calculus Formula Blueprint</h3>
+                    <div class="space-y-4 pt-1">
+                        <div>
+                            <span class="text-xs text-emerald-300 block mb-1">Cattle Weight Equation:</span>
+                            <div class="text-lg font-mono tracking-tight bg-emerald-950/60 p-2.5 rounded-lg border border-emerald-700/30">
+                                $$W(t) = N \cdot (-0.025t^3 + 0.95t^2 + 5.5t + 15)$$
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs text-emerald-300 block mb-1">Derivative (Rate of Change):</span>
+                            <div class="text-lg font-mono tracking-tight bg-emerald-950/60 p-2.5 rounded-lg border border-emerald-700/30">
+                                $$W'(t) = N \cdot (-0.075t^2 + 1.9t + 5.5)$$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 text-xs text-emerald-200/70 border-t border-emerald-800/60 pt-4">
+                    <span class="font-semibold text-emerald-300">Variables:</span> $t$ is animal age in months, $N$ is the adjustable Diet Nutrition Index, and $W(t)$ is weight in kilograms.
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Simulator Dashboard -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Panel: Interactive Chart & Slider Controls -->
+            <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between space-y-6">
+                <div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-chart-area text-emerald-600"></i>
+                                Growth Curve & Derivative Simulator
+                            </h3>
+                            <p class="text-xs text-slate-500">Click anywhere on the chart or move the slider to inspect livestock growth characteristics.</p>
+                        </div>
+                        
+                        <!-- Mini Legend/Status -->
+                        <div class="flex items-center space-x-4 text-xs font-semibold bg-slate-50 border border-slate-100 p-2 rounded-lg">
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Weight (kg)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span> Gain Rate (kg/mth)</span>
+                        </div>
+                    </div>
+
+                    <!-- Chart Container -->
+                    <div class="relative w-full h-80 md:h-[400px] bg-slate-50 rounded-xl border border-slate-100 p-2">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Simulation Settings Controls -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-100 space-y-4">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div class="flex-grow w-full md:w-auto">
+                            <label for="nutritionSlider" class="flex justify-between font-bold text-slate-700 text-sm mb-1.5">
+                                <span class="flex items-center gap-1.5 text-emerald-800">
+                                    <i class="fa-solid fa-wheat-awn"></i>
+                                    Dietary & Nutrition Quality Index (N)
+                                </span>
+                                <span id="nutritionVal" class="text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded text-xs font-bold border border-emerald-100">1.00 (Standard Pasture)</span>
+                            </label>
+                            <input type="range" id="nutritionSlider" min="0.80" max="1.40" step="0.05" value="1.00" 
+                                   class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <div class="flex justify-between text-[10px] text-slate-400 font-semibold uppercase mt-1">
+                                <span>0.80 (Poor Grazing)</span>
+                                <span>1.00 (Baseline MARDI Diet)</span>
+                                <span>1.40 (Super Premium Grain Finish)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Calculus Inspector & Live Layman Analysis Card -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
+                
+                <!-- Dynamic Point Inspector Results Card -->
+                <div id="inspectorCard" class="bg-gradient-to-b from-slate-900 to-slate-850 text-white rounded-2xl shadow-lg border border-slate-800 p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden h-full">
+                    <div class="absolute right-2 top-2 text-white/5 text-9xl pointer-events-none">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+
+                    <div class="relative z-10 space-y-6">
+                        <div class="flex justify-between items-center border-b border-slate-700/60 pb-3">
+                            <h4 class="text-xs uppercase font-bold text-emerald-400 tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i> Live Point Inspector
+                            </h4>
+                            <span class="bg-emerald-500/10 text-emerald-300 text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-500/20" id="inspectAge">
+                                Age: 12 Months
+                            </span>
+                        </div>
+
+                        <!-- Results Readout -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-slate-800/40 p-3 rounded-xl border border-slate-700/30">
+                                <span class="text-[10px] uppercase font-bold text-slate-400 block tracking-wider mb-1">Total weight</span>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-2xl font-extrabold tracking-tight" id="inspectWeight">174.60</span>
+                                    <span class="text-xs text-slate-300">kg</span>
+                                </div>
+                                <span class="text-[10px] text-emerald-400 font-mono" id="weightMath">f(12)</span>
+                            </div>
+
+                            <div class="bg-slate-800/40 p-3 rounded-xl border border-slate-700/30">
+                                <span class="text-[10px] uppercase font-bold text-amber-400 block tracking-wider mb-1">Weight Gain Rate</span>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-2xl font-extrabold tracking-tight text-amber-400" id="inspectGainRate">17.50</span>
+                                    <span class="text-xs text-amber-200">kg/mo</span>
+                                </div>
+                                <span class="text-[10px] text-amber-400 font-mono" id="derivMath">f'(12)</span>
+                            </div>
+                        </div>
+
+                        <!-- Daily Gain Multiplier (Animal Husbandry Standard) -->
+                        <div class="bg-slate-800/60 p-3.5 rounded-xl border border-slate-700/40 flex items-center justify-between">
+                            <div class="flex items-center space-x-2.5">
+                                <i class="fa-solid fa-scale-balanced text-emerald-400 text-sm"></i>
+                                <span class="text-xs text-slate-300">Average Daily Gain (ADG)</span>
+                            </div>
+                            <span class="text-sm font-bold text-emerald-300" id="inspectADG">
+                                0.58 kg/day
+                            </span>
+                        </div>
+
+                        <!-- Bioscience Explanation -->
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-dna text-emerald-400"></i> Husbandry & Biology Context
+                            </h5>
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-emerald-500/10 text-xs text-slate-300 leading-relaxed italic" id="inspectExplanation">
+                                Loading biological analysis... Click on any point on the growth curve above to evaluate dynamic bioscience scenarios.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-[10px] text-slate-500 font-medium text-center border-t border-slate-800/60 pt-3 mt-4 relative z-10">
+                        Interactive calculations computed utilizing analytical calculus models.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculus Integration: Explaining Step-by-Step Derivation -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <div class="space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable text-emerald-600"></i>
+                    Calculus Breakdown: Solving the Derivative
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    By modeling the animal's weight using a continuous polynomial curve $f(t)$, we can determine the weight at any arbitrary point in time. 
+                    However, the velocity of weight gain—how fast the animal is packing on tissue—requires us to take the 
+                    <strong>first derivative</strong> of the function with respect to time ($t$).
+                </p>
+
+                <!-- Step-by-Step Math Block -->
+                <div class="space-y-3 bg-slate-50 p-5 rounded-xl border border-slate-100 font-sans">
+                    <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wide">Derivative Power Rule Derivation</h4>
+                    
+                    <div class="space-y-2.5 text-sm text-slate-700">
+                        <div class="flex items-start gap-2">
+                            <span class="text-emerald-600 font-bold">1.</span>
+                            <div>
+                                <p class="font-medium">Original Weight Function:</p>
+                                <div class="my-1.5">
+                                    $$W(t) = N \cdot (-0.025t^3 + 0.95t^2 + 5.5t + 15)$$
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-emerald-600 font-bold">2.</span>
+                            <div>
+                                <p class="font-medium">Distribute the power rule term-by-term:</p>
+                                <div class="my-1.5">
+                                    $$\frac{d}{dt}[t^n] = n \cdot t^{n-1}$$
+                                </div>
+                                <p class="text-xs text-slate-500">
+                                    Applying this rule to each polynomial term in our model:
+                                </p>
+                                <div class="my-1 bg-white p-2 rounded border border-slate-200 text-xs font-mono space-y-1">
+                                    <div>&bull; \(\frac{d}{dt}[-0.025t^3] = -0.025 \cdot (3t^2) = -0.075t^2\)</div>
+                                    <div>&bull; \(\frac{d}{dt}[0.95t^2] = 0.95 \cdot (2t) = 1.9t\)</div>
+                                    <div>&bull; \(\frac{d}{dt}[5.5t] = 5.5 \cdot 1 = 5.5\)</div>
+                                    <div>&bull; \(\frac{d}{dt}[15] = 0\) (Derivative of a constant is zero)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-emerald-600 font-bold">3.</span>
+                            <div>
+                                <p class="font-medium">Assemble the Derivative Function \(W'(t)\):</p>
+                                <div class="my-1.5">
+                                    $$W'(t) = \frac{dW}{dt} = N \cdot (-0.075t^2 + 1.9t + 5.5)$$
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mathematical Modeling in Malaysian Animal Husbandry -->
+            <div class="space-y-5 flex flex-col justify-between">
+                <div class="space-y-3">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-cow text-emerald-600"></i>
+                        The Bio-Economics of $f'(t)$ in Livestock Production
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        In modern intensive cattle production systems (such as feedlots in Kelantan, Kedah, and Johor), animal productivity is highly optimized to protect low profit margins. 
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex gap-4 items-start p-3 bg-emerald-50 rounded-xl border border-emerald-100">
+                        <span class="bg-emerald-600 text-white rounded-lg p-2 flex items-center justify-center">
+                            <i class="fa-solid fa-wheat-awn-circle-exclamation text-sm"></i>
+                        </span>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Phase 1: Acceleration & Weaning Efficiency</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Maximizing growth velocity $W'(t)$ immediately post-weaning ensures the calf sets up solid muscle skeletal foundations before fat development begins.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 items-start p-3 bg-amber-50 rounded-xl border border-amber-100">
+                        <span class="bg-amber-500 text-white rounded-lg p-2 flex items-center justify-center">
+                            <i class="fa-solid fa-piggy-bank text-sm"></i>
+                        </span>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Phase 2: The Inflection Point ($W''(t) = 0$)</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                The point of maximum $W'(t)$ growth efficiency (usually around 12-13 months) is the golden phase of Feed Conversion Ratio (FCR). Feed converted here results in optimal meat tissue mass gains.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 items-start p-3 bg-rose-50 rounded-xl border border-rose-100">
+                        <span class="bg-rose-500 text-white rounded-lg p-2 flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-trend-down text-sm"></i>
+                        </span>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Phase 3: Declining Growth Efficiency</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                As the animal approaches maturity (20-24 months), $W'(t)$ falls. Feeding the animal beyond this phase increases cost without yielding equivalent mass, drastically damaging production economics.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Malaysian Animal Husbandry References & Real Data Standards -->
+        <div class="bg-slate-900 text-slate-100 rounded-2xl shadow-lg border border-slate-800 p-6 md:p-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-4 mb-6">
+                <div>
+                    <h3 class="text-lg font-bold text-emerald-400 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info"></i> Academic Citations & Real Malaysia Data Sources
+                    </h3>
+                    <p class="text-xs text-slate-400">Authentic reference literature for Kedah-Kelantan (KK) cattle growth metrics.</p>
+                </div>
+                <div class="mt-4 md:mt-0 bg-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-700 font-semibold text-slate-300">
+                    Department of Veterinary Services (DVS) Standards
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Reference 1 -->
+                <div class="bg-slate-950/50 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs text-emerald-400 font-bold mb-1 uppercase tracking-wide">MARDI Growth Modeling</div>
+                        <h4 class="text-sm font-bold text-white mb-2 leading-snug">Growth Kinetics of Indigenous Kedah-Kelantan Cattle</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed italic">
+                            Published in the "MARDI Journal of Tropical Agriculture and Food Science", this paper models the sigmoidal growth curves of local beef cattle breeds under traditional and intensive Malaysian forage regimes.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-900 text-[10px] text-slate-500 font-mono">
+                        Source: MARDI Research Journal Archive
+                    </div>
+                </div>
+
+                <!-- Reference 2 -->
+                <div class="bg-slate-950/50 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs text-emerald-400 font-bold mb-1 uppercase tracking-wide">DVS Breed Benchmarks</div>
+                        <h4 class="text-sm font-bold text-white mb-2 leading-snug">National Breed Standards for Kedah-Kelantan (KK) Bulls</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed italic">
+                            The Department of Veterinary Services (DVS) Malaysia outlines physiological growth targets: birth weights of ~15 kg, yearling targets of 120–150 kg, and mature bulls capping off at 300–350 kg under standard pasture grazing.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-900 text-[10px] text-slate-500 font-mono">
+                        Source: www.dvs.gov.my Reports
+                    </div>
+                </div>
+
+                <!-- Reference 3 -->
+                <div class="bg-slate-950/50 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs text-emerald-400 font-bold mb-1 uppercase tracking-wide">Scientific Modeling</div>
+                        <h4 class="text-sm font-bold text-white mb-2 leading-snug">Mathematical Formulation of Sigmoid Models in Livestock</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed italic">
+                            Published in the "Malaysian Journal of Animal Science (MJAS)", describing biological parameter estimation of indigenous breeds using Gompertz and Logistic regression modeling against tropical feed efficiency.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-900 text-[10px] text-slate-500 font-mono">
+                        Source: MJAS (Malaysian Society of Animal Production)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 text-xs py-6 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                &copy; 2026 Calculus for Animal Husbandry Technology. All simulation rights reserved.
+            </div>
+            <div class="flex space-x-6">
+                <span class="hover:text-emerald-400 cursor-pointer">Interactive Derivative App</span>
+                <span class="hover:text-emerald-400 cursor-pointer">Bioscience Module</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // State variables
+        let nutritionScale = 1.00;
+        let selectedMonth = 12; // Start selection at inflection point
+        let chartInstance = null;
+
+        // Model Mathematical Equations: W(t) and its analytical derivative W'(t)
+        // W(t) = N * (-0.025t^3 + 0.95t^2 + 5.5t + 15)
+        function calculateWeight(t, N) {
+            return N * (-0.025 * Math.pow(t, 3) + 0.95 * Math.pow(t, 2) + 5.5 * t + 15);
+        }
+
+        // W'(t) = N * (-0.075t^2 + 1.9t + 5.5)
+        function calculateDerivative(t, N) {
+            return N * (-0.075 * Math.pow(t, 2) + 1.9 * t + 5.5);
+        }
+
+        // Layman and Bioscience analysis texts based on growth stages
+        function getBiologicalExplanation(t, weight, derivative) {
+            // Convert monthly rate to daily standard rate (ADG - Average Daily Gain)
+            const adgGrams = Math.round((derivative / 30) * 1000); 
+            
+            if (t <= 3) {
+                return `<strong>Early Development Phase (0-3 Months):</strong> The calf weighs ${weight.toFixed(1)} kg. Average daily gain is about ${adgGrams}g/day (Derivative value: $W'(${t}) = ${derivative.toFixed(2)}$ kg/month). 
+                At this stage, the calf relies heavily on maternal milk, and its rumen is in the pre-ruminant development stage. High protein starter feed can help maximize early structural skeletal tissue formation.`;
+            } else if (t > 3 && t < 10) {
+                return `<strong>Post-Weaning & Structural Acceleration (4-9 Months):</strong> The animal is undergoing rapid muscle growth at ${weight.toFixed(1)} kg. The weight gain velocity is rising swiftly to ${derivative.toFixed(2)} kg/month (${adgGrams}g/day). 
+                This indicates highly efficient protein deposition. It is vital to supply high-quality protein pasture or silage feeds here to feed the expanding skeleton frame.`;
+            } else if (t >= 10 && t <= 14) {
+                return `<strong>Peak Metabolic Growth Phase (10-14 Months):</strong> Inflection point achieved! Your animal weighs ${weight.toFixed(1)} kg and has reached its absolute peak growth rate of ${derivative.toFixed(2)} kg/month (${adgGrams}g/day). 
+                This represents the peak Feed Conversion Ratio (FCR). Feed efficiency is maximized; therefore, optimizing high energy-density feed block delivery at this age produces the highest return on investment!`;
+            } else if (t > 14 && t <= 20) {
+                return `<strong>Growth Velocity Deceleration / Fat Deposition (15-20 Months):</strong> The animal has reached a substantial weight of ${weight.toFixed(1)} kg. However, the derivative is starting to decline ($W'(${t}) = ${derivative.toFixed(2)}$ kg/month, or ~${adgGrams}g/day). 
+                Growth is transitioning from muscle building to carcass marbling and fat deposition. You should reduce protein ratio and increase finishing feed carbohydrate rations.`;
+            } else {
+                return `<strong>Carcass Maturity / Market Optimization Window (21-24 Months):</strong> At ${weight.toFixed(1)} kg, the derivative has leveled off dramatically ($W'(${t}) = ${derivative.toFixed(2)}$ kg/month). 
+                The cost of daily maintenance feeding is starting to exceed the economic value of the small incremental gains. This is the optimal, cost-efficient marketing window for slaughter or sale to prevent profit loss.`;
+            }
+        }
+
+        // Generate dataset coordinates for plotting
+        function generateData() {
+            const months = [];
+            const weights = [];
+            const derivatives = [];
+            for (let t = 0; t <= 24; t++) {
+                months.push(t);
+                weights.push(calculateWeight(t, nutritionScale));
+                derivatives.push(calculateDerivative(t, nutritionScale));
+            }
+            return { months, weights, derivatives };
+        }
+
+        function updateInspectorCard(month) {
+            selectedMonth = month;
+            const weight = calculateWeight(month, nutritionScale);
+            const derivative = calculateDerivative(month, nutritionScale);
+            const adg = (derivative / 30); // Monthly rate divided by 30 days
+
+            // Update DOM text contents
+            document.getElementById("inspectAge").innerHTML = `Age: ${month} Months`;
+            document.getElementById("inspectWeight").innerText = weight.toFixed(2);
+            document.getElementById("inspectGainRate").innerText = derivative.toFixed(2);
+            document.getElementById("inspectADG").innerText = `${adg.toFixed(3)} kg/day (${Math.round(adg * 1000)}g/day)`;
+            
+            // Equation breakdown references
+            document.getElementById("weightMath").innerText = `W(${month}) = ${weight.toFixed(2)} kg`;
+            document.getElementById("derivMath").innerText = `W'(${month}) = ${derivative.toFixed(2)} kg/mo`;
+
+            // Layman narrative
+            document.getElementById("inspectExplanation").innerHTML = getBiologicalExplanation(month, weight, derivative);
+            
+            // Re-render KaTeX on updated elements inside dynamic container
+            renderMathInElement(document.getElementById("inspectExplanation"), {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false}
+                ]
+            });
+        }
+
+        // Initialize standard chart configurations
+        function initChart() {
+            const data = generateData();
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.months,
+                    datasets: [
+                        {
+                            label: 'Cattle Weight (kg)',
+                            data: data.weights,
+                            borderColor: '#059669', // Emerald
+                            backgroundColor: 'rgba(5, 150, 105, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.3,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Instantaneous Growth Velocity (kg/month)',
+                            data: data.derivatives,
+                            borderColor: '#f59e0b', // Amber
+                            backgroundColor: 'transparent',
+                            borderWidth: 3,
+                            borderDash: [5, 5],
+                            tension: 0.3,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            display: false // We use custom interactive legend in DOM
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y.toFixed(2);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Age of Cattle (Months)',
+                                font: {
+                                    weight: 'bold',
+                                    family: 'Inter'
+                                },
+                                color: '#1e293b'
+                            },
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Body Weight (kg)',
+                                font: {
+                                    weight: 'bold',
+                                    family: 'Inter'
+                                },
+                                color: '#059669'
+                            },
+                            min: 0,
+                            max: 500,
+                            grid: {
+                                color: '#e2e8f0'
+                            }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: 'Growth Rate (kg/Month)',
+                                font: {
+                                    weight: 'bold',
+                                    family: 'Inter'
+                                },
+                                color: '#f59e0b'
+                            },
+                            min: 0,
+                            max: 30,
+                            grid: {
+                                drawOnChartArea: false // only want the grid lines for the primary y-axis
+                            }
+                        }
+                    },
+                    // Click trigger detection on canvas nodes
+                    onClick: (evt, activeElements) => {
+                        if (activeElements.length > 0) {
+                            const index = activeElements[0].index;
+                            updateInspectorCard(index);
+                        }
+                    }
+                }
+            });
+        }
+
+        // Live updater for nutrition adjustments
+        function updateModel() {
+            const data = generateData();
+            chartInstance.data.datasets[0].data = data.weights;
+            chartInstance.data.datasets[1].data = data.derivatives;
+            chartInstance.update();
+            updateInspectorCard(selectedMonth);
+        }
+
+        // Set up DOM interaction event hooks on execution load
+        window.onload = function() {
+            initChart();
+            updateInspectorCard(12); // Initialize card with standard 12 month indicators
+
+            // Slider listeners
+            const slider = document.getElementById("nutritionSlider");
+            const sliderVal = document.getElementById("nutritionVal");
+
+            slider.addEventListener("input", function(e) {
+                nutritionScale = parseFloat(e.target.value);
+                
+                // Show dynamic category tags inside indicator slider
+                let label = nutritionScale.toFixed(2);
+                if (nutritionScale === 1.0) {
+                    label += " (Standard Baseline Feed)";
+                } else if (nutritionScale < 1.0) {
+                    label += " (Low Nutrition Level)";
+                } else if (nutritionScale > 1.0) {
+                    label += " (Enhanced Finishing Feed)";
+                }
+                
+                sliderVal.innerText = label;
+                updateModel();
+            });
+        };
+    </script>
+</body>
+</html>
